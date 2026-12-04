@@ -13,6 +13,7 @@ One skill, three registers. Pick the register first, then follow its reference. 
 | **Sales LP** | product/pack/course/infoproduto, conversion anatomy | `references/sales-lp-grigoletto.md` (+ extracted CSS) |
 | **Identity site** | person/brand/athlete/founder, editorial + play | `references/offbrand-kinetic-site.md` + deep dive: `references/landonorris-deep-teardown.md` |
 | **Immersive hero** | any register's hero needing depth/"3D" | `references/immersive-3d-hero.md` · R3F/no-Blender layer: `references/webgl-r3f-doctrine.md` |
+| **Cinematic scroll** | scrubbed film, camera journey, procedural architecture, point-cloud hero, building explorer | `references/cinematic-scroll-and-camera-journeys.md` |
 
 Prompt library: `references/prompt-library/INDEX.md` — five complete single-file recreation prompts (with GLSL and exact values) + preview videos; study/scaffold material and the fidelity bar for our own prompts.
 Animation references: `references/prompt-motion-gallery.md` — prompt-motion.com catalog (Opus 5.5 motion videos + prompts/skills) by technique: UI morphs, kinetic type, easing, styles, explainers, 3D; the 6-block motion prompt and its Banned line; how the moves port to web motion.
