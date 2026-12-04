@@ -16,20 +16,28 @@ still binds; R3F rules in `webgl-r3f-doctrine.md`; seekable clock in `motion-pag
 |---|---|---|
 | Image sequence on `<canvas>` | photoreal film, exact scrub in both directions | many requests, memory for decoded frames |
 | `<video>` scrubbed via `currentTime` | short, small | seeks are asynchronous; fast scrolling drops or bunches frames; short-GOP or all-intra encodes help but must be measured for weight and decode cost |
-| WebGL scene | interactive, light, infinite resolution | build cost; looks "game" unless lit well |
+| WebGL scene | interactive, light payload, renders at any screen size | build cost; GPU fill-rate on phones; looks "game" unless lit well |
 
 **Image sequence recipe:**
 - Separate desktop (landscape) and mobile (portrait, cropped or re-rendered around the subject)
-  sets; a poster frame that paints first; a reduced-motion mode that shows the poster or a few key
-  stills instead of scrubbing.
+  sets; a poster frame that paints first; under reduced motion, render the finished or a key state
+  instead of scrubbing (`motion-page-contract.md` renders `seek(duration)`; a film whose last frame
+  doesn't explain itself may use its poster instead, say so in the decision log).
+- Weight budget (`SKILL.md` performance budget): the poster and first frames fit inside the
+  above-fold 600 KB; a whole set stays ≤ 8 MB (the video-hero ceiling) unless the user approves
+  more. The vendor example below works out to roughly 4–19 MB per set, so it usually needs fewer
+  frames, smaller frames, or range-based lazy loading.
 - Progressive loading: the first and resting frames, then coarse to fine (every 32nd, 16th, …
   frame), a few at a time, painting the nearest loaded neighbour meanwhile.
 - Bounded cache and memory: decide how many decoded frames may live at once, release what
   scrolled away, measure memory on a real phone.
 - Vendor example, not a budget **[evidence, scrolltide `patterns/film.md` @ c8f31ea]**: 12–20 s at
   24 fps (290–480 frames), landscape ~1600 px wide, portrait ~720 px, WebP 15–40 KB per frame.
-- The same vendor says `ImageBitmap`s crash phones because each pins decoded pixels. Don't codify
-  that as a rule: measure compatibility, memory and resource cleanup (`close()`) on target devices.
+- **[declared, same file]** the vendor says `ImageBitmap`s crash phones because each pins decoded
+  pixels. Don't codify that as a rule: measure compatibility, memory and resource cleanup
+  (`close()`) on target devices.
+- A worked example of this pattern (~1600 frames scrubbed onto a canvas) is dissected in
+  `motion-teardown-protocol.md` ("Tier 0.5").
 
 ## B. One continuous camera journey
 - The camera is a deterministic function of scroll progress through named keypoints (e.g. `wide`,
@@ -52,8 +60,9 @@ still binds; R3F rules in `webgl-r3f-doctrine.md`; seekable clock in `motion-pag
 
 ## D. Point-cloud hero
 Sample a GLB's surface (`MeshSurfaceSampler`), draw as `Points` with a small shader, respond to the
-cursor (repel or swirl), and ship a static image fallback. This is our recipe; we have not seen
-the code of the commercial templates that show this look **[inferred]**.
+cursor (repel or swirl), and ship a static image fallback. **[proposed]** This is our recipe; we have
+not seen the code of the commercial templates that show this look, so any match with them is
+**[inferred]**.
 
 ## E. Building explorer
 - Select a floor; hide or pull apart the slabs above it; camera moves over the floor plan.
@@ -88,7 +97,8 @@ candidate directions.)
   and scripts are MIT; `library/*.md` builds (except `library/INDEX.md`) and the assets they
   download are "All rights reserved" (use for your own/client sites; no resale or redistribution
   as templates). Reuse only MIT material, with attribution; strip ads, UTMs and sales copy; never
-  redistribute library builds. Posts: x.com/amananimates/status/2127050873545396362,
+  redistribute library builds. Read any script before running it, and don't run the scripts that
+  download library assets. Posts: x.com/amananimates/status/2127050873545396362,
   x.com/himanshubuildss/status/2107447467453423922,
   x.com/himanshubuildss/status/2128221272417165386. A related shaders skill was mentioned:
   evaluate separately.
