@@ -34,7 +34,7 @@ Tokens always start from `references/design-system-blueprint.md` — never impro
 2. **Tokens** from the Blueprint (dark glass or light paper `:root`).
 3. **Build** with `frontend-design`; components re-skinned to tokens (21st.dev / Magic UI / SkiperUI allowed, never raw).
 4. **Motion**: CSS reveal for static HTML; `motion-foundations` → `motion-patterns` for React. GSAP/Lenis only when cinematic scroll is the brief.
-5. **Polish/QA**: blind critique vs the NEVER list + `impeccable` critique → `ui-review` → `accessibility-compliance` → `seo`.
+5. **Polish/QA**: blind critique vs the NEVER list + `impeccable` critique → `ui-review` → `accessibility-compliance` → `claude-seo` audit (technical, schema, Core Web Vitals, GEO/AEO; plugin enabled per site repo, falls back to `seo` where it isn't).
 6. **Verify by looking**: follow `references/responsive-doctrine.md` — 390/768/1440 screenshots with the changed section scrolled into view, step-scroll audit at 390 for full pages, no horizontal overflow, Lighthouse mobile. Content must be SSR-visible (reveals never gate visibility). **Desktop-only verification is a bug.**
 
 ## Performance budget (premium = light; heavy kills the illusion)
